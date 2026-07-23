@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心に寄り添う「ことのは」サイト - MIMI fan site</title>
+    <link rel="stylesheet" href="kotonoha.css">
+    <!-- Google Fonts から優しい日本語フォントを読み込み -->
+    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&family=Noto+Serif+JP:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ピアノの鍵盤をイメージした静かな背景アニメーション -->
+    <div class="piano-bg">
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+    </div>
+
+    <!-- ヘッダー（ナビゲーション） -->
+    <header>
+        <div class="logo">ことのは</div>
+        <nav>
+            <a href="index.html" class="nav-link active">ホーム</a>
+            <a href="analyzer.html" class="nav-link">診断する</a>
+            <a href="omamori.html" class="nav-link">お守り</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <!-- ==================== ホームページ ==================== -->
+        <section id="home" class="page-static">
+            <div class="hero">
+                <h1 class="site-title">こころの温度に、そっと寄り添う。</h1>
+                <p class="site-subtitle">MIMIさんの音楽と言葉にいつでも出逢える場所</p>
+            </div>
+            
+            <div class="card profile-card">
+                <h2>MIMI さんについて</h2>
+                <p>
+                    主に音声合成ソフトを用いた、透明感のあるピアノポップを制作されているボカロPです。
+                    一度聴いたら耳を離れない美しいピアノの旋律、そして、誰もが心に抱える小さな「生きづらさ」や「寂しさ」に
+                    そっと毛布をかけてくれるような、優しく温かい歌詞が多くの人の心を救い続けています。
+                </p>
+                <div class="home-buttons">
+                    <a href="analyzer.html" class="btn btn-primary">今の気分を診断する</a>
+                    <a href="omamori.html" class="btn btn-secondary">お守りの言葉をもらう</a>
+                </div>
+            </div>
+
+            <!-- 今日のおすすめ曲（ランダム） -->
+            <div class="home-section">
+                <h3 class="section-sub-title">🌙 今日のおすすめ曲（ランダム）</h3>
+                <p class="section-sub-desc">訪れるたびに、違った温もりがあなたを待っています。（クリックするとYouTubeが開きます）</p>
+                <div class="youtube-grid" id="youtube-recommendations">
+                    <!-- JSで動的にYouTubeカードが3つ生成されます -->
+                </div>
+            </div>
+
+            <!-- ことのは書簡（ファンの声・読み物コンテンツ） -->
+            <div class="home-section">
+                <h3 class="section-sub-title">✉️ ことのは書簡</h3>
+                <p class="section-sub-desc">みんなの心に届いた、MIMIさんの音楽のエピソード。</p>
+                <div class="letter-grid">
+                    <div class="letter-card">
+                        <p class="letter-body">「深夜、ヘッドホンで『ハレハレヤ』を聴いていると、寂しくて固まっていた心がゆっくりと溶けていくような気がします。」</p>
+                        <span class="letter-author">─ ある夜のリスナーより</span>
+                    </div>
+                    <div class="letter-card">
+                        <p class="letter-body">「『いっせーのーで』の『生きてるだけで偉いんだよ』という歌詞に、どれほど救われたか分かりません。私の大切なお守りです。」</p>
+                        <span class="letter-author">─ 明日を歩く人より</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 心に寄り添う「ことのは」サイト / MIMI Fanmade Project</p>
+    </footer>
+
+    <script>
+        // === おすすめYouTube動画データ ===
+        const ytVideos = [
+            { id: "M9_p0wW9hV8", title: "ハレハレヤ", url: "https://www.youtube.com/watch?v=M9_p0wW9hV8" }, 
+            { id: "e17_8_gUf_I", title: "いっせーのーで", url: "https://www.youtube.com/watch?v=e17_8_gUf_I" }, 
+            { id: "kM9f9r_e6H0", title: "よるむく", url: "https://www.youtube.com/watch?v=kM9f9r_e6H0" }, 
+            { id: "CyrbY6uOEs0", title: "マカロニ", url: "https://www.youtube.com/watch?v=CyrbY6uOEs0" }, 
+            { id: "BvL_k1SgM-0", title: "ことのは", url: "https://www.youtube.com/watch?v=BvL_k1SgM-0" }
+        ];
+
+        function loadRandomYouTube() {
+            const shuffled = [...ytVideos].sort(() => 0.5 - Math.random());
+            const selected = shuffled.slice(0, 3);
+            
+            const grid = document.getElementById('youtube-recommendations');
+            grid.innerHTML = '';
+
+            selected.forEach(video => {
+                const item = document.createElement('div');
+                item.className = 'youtube-item';
+                item.innerHTML = `
+                    <a href="${video.url}" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+                        <div class="video-container" style="background-image: url('https://img.youtube.com/vi/${video.id}/mqdefault.jpg'); background-size: cover; background-position: center;">
+                            <div class="play-overlay">▶</div>
+                        </div>
+                        <div class="youtube-title">${video.title} <span style="font-size: 0.8rem; color: var(--pastel-pink); display:block; margin-top: 2px;">[YouTubeで聴く]</span></div>
+                    </a>
+                `;
+                grid.appendChild(item);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadRandomYouTube();
+        });
+    </script>
+</body>
+</html>

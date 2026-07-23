@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ワンフレーズお守り - MIMI fan site</title>
+    <link rel="stylesheet" href="kotonoha.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&family=Noto+Serif+JP:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="piano-bg">
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+        <div class="key"></div>
+    </div>
+
+    <header>
+        <div class="logo">ことのは</div>
+        <nav>
+            <a href="index.html" class="nav-link">ホーム</a>
+            <a href="analyzer.html" class="nav-link">診断する</a>
+            <a href="omamori.html" class="nav-link active">お守り</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <!-- ==================== ワンフレーズお守り ==================== -->
+        <section id="omamori" class="page-static">
+            <div class="section-title">
+                <h2>ワンフレーズお守り</h2>
+                <p>今のあなたに響く、MIMIさんの優しい言葉たち</p>
+            </div>
+
+            <div class="omamori-outer">
+                <div class="omamori-card">
+                    <div class="omamori-text" id="omamori-text">「ねえ 泣いてもいいんだよ」</div>
+                    <div class="omamori-song-info" id="omamori-song">─ いっせーのーで より</div>
+                </div>
+                <div class="omamori-action">
+                    <button class="btn btn-primary" onclick="drawOmamori()">他のお守りをもらう</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 心に寄り添う「ことのは」サイト / MIMI Fanmade Project</p>
+    </footer>
+
+    <script>
+        const lyricsList = [
+            { text: "生きてるだけで偉いんだよって<br>誰かが言ってた気がするんだ", song: "いっせーのーで" },
+            { text: "くらがりのなか、きみを見つけたよ<br>それだけでいい、それだけでいいんだよ", song: "ハレハレヤ" },
+            { text: "あしたを少し、愛せますように", song: "よるむく" },
+            { text: "大丈夫だよ、なんて言葉はさ<br>言えなくても、そばにいさせてね", song: "マカロニ" },
+            { text: "きみのこころの温度が<br>ほんのちょっと、あがりますように", song: "ことのは" }
+        ];
+
+        function drawOmamori() {
+            const omamoriText = document.getElementById('omamori-text');
+            const omamoriSong = document.getElementById('omamori-song');
+
+            omamoriText.classList.remove('fade-in-up');
+            
+            const randomIndex = Math.floor(Math.random() * lyricsList.length);
+            const chosen = lyricsList[randomIndex];
+
+            setTimeout(() => {
+                omamoriText.innerHTML = chosen.text;
+                omamoriSong.innerText = `─ 『${chosen.song}』より`;
+                omamoriText.classList.add('fade-in-up');
+            }, 50);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            drawOmamori();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,512 @@
+/* ==================== 1. 基本設定とテーマカラー ==================== */
+:root {
+    --bg-dark-navy: #0e1220;    /* 深い夜空のネイビー */
+    --bg-card: rgba(26, 32, 53, 0.75); /* 少し透き通ったネイビー */
+    --text-primary: #e6ebf5;     /* 柔らかな白 */
+    --text-muted: #a0aec0;       /* 落ち着いたグレー */
+    --pastel-pink: #ffd3e8;      /* 温かみのあるパステルピンク */
+    --pastel-blue: #cce7ff;      /* 澄んだパステルブルー */
+    --transition-smooth: all 0.4s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark-navy);
+    color: var(--text-primary);
+    font-family: 'Kiwi Maru', 'Noto Serif JP', serif;
+    line-height: 1.8;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* ==================== 2. ピアノ背景 ==================== */
+.piano-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+    opacity: 0.12;
+}
+
+.key {
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 100%);
+    animation: pulseKey 8s infinite ease-in-out;
+}
+
+.key:nth-child(2) { animation-delay: 1.5s; }
+.key:nth-child(3) { animation-delay: 3s; }
+.key:nth-child(4) { animation-delay: 4.5s; }
+.key:nth-child(5) { animation-delay: 6s; }
+
+@keyframes pulseKey {
+    0%, 100% { opacity: 0.2; transform: scaleY(0.9); }
+    50% { opacity: 0.9; transform: scaleY(1); }
+}
+
+/* ==================== 3. ヘッダー ==================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background: rgba(14, 18, 32, 0.85);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--pastel-pink);
+    text-shadow: 0 0 10px rgba(255, 211, 232, 0.3);
+}
+
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+    position: relative;
+    padding-bottom: 0.3rem;
+}
+
+nav a:hover, nav a.active {
+    color: var(--pastel-blue);
+}
+
+nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--pastel-blue);
+    border-radius: 2px;
+}
+
+/* ==================== 4. レイアウト・共通パーツ ==================== */
+.container {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    min-height: calc(100vh - 200px);
+}
+
+/* 各HTMLで最初から表示するための静的ページ用のスタイル */
+.page-static {
+    display: block;
+    animation: fadeInPage 0.6s ease-out forwards;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(6px);
+    margin-top: 2rem;
+}
+
+/* ボタン */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    border: none;
+    text-align: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--pastel-pink) 0%, var(--pastel-blue) 100%);
+    color: var(--bg-dark-navy);
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(204, 231, 255, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(204, 231, 255, 0.4);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1.5px solid var(--text-muted);
+}
+
+.btn-secondary:hover {
+    border-color: var(--pastel-pink);
+    color: var(--pastel-pink);
+    background-color: rgba(255, 211, 232, 0.05);
+}
+
+/* ==================== 5. ホームページ専用 ==================== */
+.hero {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.site-title {
+    font-size: 2.2rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--pastel-blue);
+    text-shadow: 0 2px 10px rgba(204, 231, 255, 0.2);
+}
+
+.site-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-top: 0.8rem;
+}
+
+.home-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* 追加セクション */
+.home-section {
+    margin-top: 4.5rem;
+}
+
+.section-sub-title {
+    font-size: 1.4rem;
+    color: var(--pastel-pink);
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+}
+
+.section-sub-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+/* YouTubeサムネイルグリッド */
+.youtube-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.youtube-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.youtube-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--pastel-blue);
+    box-shadow: 0 6px 20px rgba(204, 231, 255, 0.1);
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9比率 */
+    background-color: rgba(0,0,0,0.3);
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+}
+
+/* 再生ボタン風オーバーレイ */
+.play-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(14, 18, 32, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: var(--pastel-pink);
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.youtube-item:hover .play-overlay,
+.result-video-wrapper:hover .play-overlay {
+    opacity: 1;
+    background: rgba(14, 18, 32, 0.6);
+}
+
+.youtube-title {
+    padding: 0.8rem;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+/* ことのは書簡（手紙風カード） */
+.letter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.letter-card {
+    background: linear-gradient(145deg, rgba(26, 32, 53, 0.8) 0%, rgba(14, 18, 32, 0.9) 100%);
+    border: 1px solid rgba(255, 211, 232, 0.15);
+    border-radius: 16px;
+    padding: 1.8rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.letter-card::before {
+    content: "✉";
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    color: rgba(255, 211, 232, 0.2);
+    font-size: 1.5rem;
+}
+
+.letter-body {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    font-style: italic;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.letter-author {
+    display: block;
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--pastel-pink);
+}
+
+/* ==================== 6. フィーリング・アナライザー ==================== */
+.section-title {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.section-title h2 {
+    color: var(--pastel-blue);
+    font-weight: 400;
+}
+
+.section-title p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* 診断の進捗バー */
+.progress-bar-container {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(to right, var(--pastel-pink), var(--pastel-blue));
+    transition: width 0.4s ease-out;
+}
+
+.question-step {
+    font-size: 0.85rem;
+    color: var(--pastel-pink);
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.question-text {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+}
+
+.choice-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.choice-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.2rem;
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-align: left;
+}
+
+.choice-btn:hover {
+    background: rgba(204, 231, 255, 0.1);
+    border-color: var(--pastel-blue);
+    padding-left: 1.6rem;
+}
+
+/* 診断結果 */
+.result-area {
+    text-align: center;
+    animation: fadeInResult 0.5s ease-out forwards;
+}
+
+@keyframes fadeInResult {
+    from { opacity: 0; scale: 0.98; }
+    to { opacity: 1; scale: 1; }
+}
+
+.song-box {
+    margin: 2rem 0;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    border-top: 3px solid var(--pastel-blue);
+}
+
+.song-title {
+    font-size: 1.8rem;
+    color: var(--pastel-pink);
+    margin-bottom: 0.8rem;
+}
+
+.song-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.result-video-wrapper {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.result-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* ==================== 7. ワンフレーズお守り ==================== */
+.omamori-outer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.omamori-card {
+    width: 100%;
+    min-height: 220px;
+    background: radial-gradient(circle at top right, rgba(255, 211, 232, 0.1) 0%, rgba(26, 32, 53, 0.85) 70%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.omamori-text {
+    font-size: 1.3rem;
+    color: var(--text-primary);
+    line-height: 2;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.omamori-song-info {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 1.5rem;
+}
+
+.fade-in-up {
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* ==================== 8. フッターとモバイル対応 ==================== */
+footer {
+    text-align: center;
+    padding: 3rem 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    margin-top: 5rem;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    nav a {
+        margin: 0 0.6rem;
+    }
+    .youtube-grid {
+        grid-template-columns: 1fr;
+    }
+    .letter-grid {
+        grid-template-columns: 1fr;
+    }
+    .home-buttons {
+        flex-direction: column;
+    }
+}
